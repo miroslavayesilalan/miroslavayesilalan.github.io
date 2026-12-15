@@ -150,7 +150,7 @@ html[data-ui="ru"] [data-l="ru"] { display: revert; }
 .pairs li:hover { padding-left: .75rem; background: var(--tint); }
 .pair-n { font-family: var(--serif); font-style: italic; color: var(--burgundy); }
 .pair-l { font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.1; display: flex; flex-wrap: wrap; gap: .6rem; align-items: baseline; }
-.pair-l i { font-style: normal; color: var(--burgundy); font-family: var(--sans); font-size: .8em; }
+.pair-l i { font-style: normal; color: var(--burgundy); font-family: var(--sans); font-size: .8em; margin: 0 .4em; }
 .pair-c { font-size: .72rem; letter-spacing: .16em; color: var(--ink-soft); font-weight: 600; }
 
 
@@ -322,6 +322,9 @@ html[data-ui="ru"] [data-l="ru"] { display: revert; }
   .js .reveal { opacity: 1; transform: none; }
 }
 @media print {
+  .site-header, .burger, .lang, .form { display: none; }
+  .js .reveal { opacity: 1; transform: none; }
+}
   .site-header, .burger, .lang, .form { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
