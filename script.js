@@ -43,6 +43,8 @@
 
   /* ---------- service cards ---------- */
   document.querySelectorAll('.more').forEach(function (btn) {
+    if (btn.getAttribute('data-bound')) return; /* guard against double binding */
+    btn.setAttribute('data-bound', '1');
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
@@ -83,9 +85,6 @@
     if (!ok) { (name.value.trim() ? msg : name).focus(); return; }
     var subject = form.elements.service.value + ' (' + form.elements.pair.value + ')';
     var body = name.value.trim() + '\n\n' + msg.value.trim();
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-})();
     window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 })();
