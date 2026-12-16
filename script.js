@@ -46,6 +46,12 @@
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
+      var d = document.getElementById(btn.getAttribute('aria-controls'));
+      if (d) {
+        d.style.display = 'grid';
+        d.style.gridTemplateRows = open ? '0fr' : '1fr';
+        d.classList.toggle('is-open', !open);
+      }
     });
   });
 
@@ -77,6 +83,9 @@
     if (!ok) { (name.value.trim() ? msg : name).focus(); return; }
     var subject = form.elements.service.value + ' (' + form.elements.pair.value + ')';
     var body = name.value.trim() + '\n\n' + msg.value.trim();
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
     window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 })();
