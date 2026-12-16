@@ -215,7 +215,8 @@ html[data-ui="ru"] [data-l="ru"] { display: revert; }
 .plus::after { top: 0; bottom: 0; left: 50%; width: 1px; }
 .more[aria-expanded="true"] .plus::after { transform: scaleY(0); }
 .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.detail > div { overflow: hidden; }
+.detail > div { overflow: hidden; min-height: 0; }
+.detail.is-open { grid-template-rows: 1fr; }
 .detail p { font-size: .95rem; padding-top: var(--s-2); margin: 0; border-top: 1px solid var(--line); margin-top: var(--s-2); }
 .more[aria-expanded="true"] + .detail { grid-template-rows: 1fr; }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
@@ -324,5 +325,4 @@ html[data-ui="ru"] [data-l="ru"] { display: revert; }
 @media print {
   .site-header, .burger, .lang, .form { display: none; }
   .js .reveal { opacity: 1; transform: none; }
-}
 }
